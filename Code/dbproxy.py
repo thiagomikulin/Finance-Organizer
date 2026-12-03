@@ -1,19 +1,23 @@
 import sqlite3
+import os
 
 class DBProxy():
     def __init__(self, dbfile):
         self.dbfile = dbfile
 
+        #Se o arquivo não existir, cria ele
+        lista_arquivos = os.listdir('.')
+        if dbfile not in lista_arquivos:
+            with open(dbfile, 'w') as file:
+                print('Arquivo criado!')
+
         self.conn = sqlite3.connect(self.dbfile)
 
-        self.conn.execute('''
-            CREATE TABLE IF NOT EXISTS movimentacoes (
-            
-            )
-        ''')
+        #Comandos de criação e preenchimento
+        with open('./Code/SQL/Comandos_de_Criacao.sql', 'r', encoding='utf-8') as arquivo:
+            sql = arquivo.read()
 
-        #pragma keys
-        self.conn.execute("PRAGMA foreign_keys = ON")
+        self.conn.executescript(sql)
 
     def insert(self, dicionario_valores):
 
