@@ -11,6 +11,7 @@ class Main(Screen):
 
         self.bar = NavBar(title = 'Personal Resource Planning', size_hint=(1, 0.2), pos_hint={'top':1})
         self.b_geral = Button(text="Geral",size_hint=(1, 0.4), pos_hint={'top':0.8})
+        self.b_geral.bind(on_press=self.switch_geral)
         self.b_movimentacoes = Button(text="Movimentações",size_hint=(1, 0.4))
         self.b_movimentacoes.bind(on_press=self.switch_movimentacoes)
         self.add_widget(self.bar)

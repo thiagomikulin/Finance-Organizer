@@ -2,29 +2,29 @@ PRAGMA foreign_keys=ON;
 
 CREATE TABLE IF NOT EXISTS tipos(
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
-	nome varchar (20) NOT NULL
+	nome varchar (20) NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS categorias(
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
-	nome varchar (50) NOT NULL
+	nome varchar (50) NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS status(
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
-	nome varchar (50) NOT NULL
+	nome varchar (50) NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS bancos(
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
-	nome varchar (50) NOT NULL
+	nome varchar (50) NOT NULL UNIQUE
 );
 
-INSERT INTO tipos (nome) VALUES
+INSERT OR IGNORE INTO tipos (nome) VALUES
 	("Entrada"),
 	("Saída");
 
-INSERT INTO categorias (nome) VALUES
+INSERT OR IGNORE INTO categorias (nome) VALUES
 	("Banco"),
 	("Transferência"),
 	("Bar"),
@@ -45,12 +45,12 @@ INSERT INTO categorias (nome) VALUES
 	("Comida"),
 	("Transporte");
 
-INSERT INTO status (nome) VALUES
+INSERT OR IGNORE INTO status (nome) VALUES
 	("Pago"),
 	("Pendente"),
 	("Atrasado");
 
-INSERT INTO bancos (nome) VALUES
+INSERT OR IGNORE INTO bancos (nome) VALUES
 	("Caixa"),
 	("Santander"),
 	("Bradesco"),

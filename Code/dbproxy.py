@@ -16,7 +16,6 @@ class DBProxy():
         #Comandos de criação e preenchimento
         with open('./Code/SQL/Comandos_de_Criacao.sql', 'r', encoding='utf-8') as arquivo:
             sql = arquivo.read()
-
         self.conn.executescript(sql)
 
     def insert(self, dicionario_valores):
@@ -80,3 +79,12 @@ class DBProxy():
         cursor.execute(f"SELECT count() from {tabela}")
         resultado = cursor.fetchall()[0][0] #Pega o resultado pela linha e coluna
         return resultado
+
+    def get_sum_values_month(self):
+        cursor = self.conn.cursor()
+        cursor.execute('''
+            SELECT tipo, STRFTIME("%m-%Y", "data"), SUM(valor) FROM movimentacoes
+            GROUP BY tipo,
+            STRFTIME("%m-%Y", "data")
+        ''')
+        return cursor.fetchall()

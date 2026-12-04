@@ -3,6 +3,7 @@ from kivymd.app import MDApp
 from kivy.core.window import Window
 from kivy.uix.screenmanager import ScreenManager
 
+from Code.App.Screens.general_screen import General
 from Code.App.Screens.main_screen import Main
 from Code.App.Screens.movements_screen import Movements
 from Code.App.Screens.new_mv_screen import SpecificMovementScreen
@@ -15,6 +16,7 @@ class MyApp(MDApp):
         self.sm = ScreenManager()
         self.screens = {
             "Main":Main(app=self, name='Main'),
+            "Geral":General(app=self, name='Geral'),
             "Movimentacoes":Movements(app=self, name='Movimentacoes'),
             "Nova Movimentacao":SpecificMovementScreen(app=self, name='Nova Movimentacao')
         }
